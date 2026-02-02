@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>Excel -> CS TXT 変換 GUI ヘルプ</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; color: #222; }
+    h1, h2, h3 { margin: 18px 0 8px; }
+    p, li { line-height: 1.6; }
+    .note { color: #555; }
+    img { border: 1px solid #ddd; margin: 6px 0 16px; }
+    .section { margin-bottom: 22px; }
+  </style>
+</head>
+<body>
+  <h1>Excel -> CS TXT 変換 GUI ヘルプ</h1>
+  <p>このヘルプは <strong>Excel 入力</strong>を CS 用 TXT へ変換する GUI の使い方を説明します。</p>
+
+  <div class="section">
+    <h2>目的</h2>
+    <ul>
+      <li>Excel ファイルを読み込み、CS 入力用の TXT 形式に整形します。</li>
+      <li>フォーマット A / B / C に対応します。</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>画面構成</h2>
+    <ul>
+      <li><strong>Excel ファイル</strong>: 変換対象の Excel を選択します。</li>
+      <li><strong>フォーマット (A/B/C)</strong>: 入力の形式を選択します。</li>
+      <li><strong>設定CSV (フォーマットA)</strong>: フォーマットAで使用する設定CSVを指定します。</li>
+      <li><strong>設定ディレクトリ (フォーマットB/C)</strong>: B/C用の設定CSVが入っているディレクトリを指定します。</li>
+      <li><strong>出力ディレクトリ</strong>: 変換結果を保存するフォルダを指定します。</li>
+      <li><strong>各ファイル1行目文字列</strong>: 出力TXTの1行目に書き込む文字列（未指定時は自動挿入）。</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>使い方（手順）</h2>
+    <ol>
+      <li><strong>Excel ファイル</strong>を選択します。</li>
+      <li><strong>フォーマット (A/B/C)</strong> を選択します。</li>
+      <li>フォーマットに応じて <strong>設定CSV</strong> または <strong>設定ディレクトリ</strong> を指定します。</li>
+      <li><strong>出力ディレクトリ</strong> を指定します。</li>
+      <li>必要に応じて <strong>各ファイル1行目文字列</strong> を入力します。</li>
+      <li><strong>実行</strong> を押します。</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>入力ファイル例（フォーマット別）</h2>
+    <h3>フォーマットA</h3>
+    <p class="note">Excel 内部の内容</p>
+    <img src="../images/xl_fmt_a_1.png" alt="フォーマットA 入力（内容）" />
+    <p class="note">エクスプローラー上の配置</p>
+    <img src="../images/xl_fmt_a_2.png" alt="フォーマットA 入力（配置）" />
+
+    <h3>フォーマットB</h3>
+    <p class="note">Excel 内部の内容</p>
+    <img src="../images/xl_fmt_b_1.png" alt="フォーマットB 入力（内容）" />
+    <p class="note">エクスプローラー上の配置</p>
+    <img src="../images/xl_fmt_b_2.png" alt="フォーマットB 入力（配置）" />
+
+    <h3>フォーマットC</h3>
+    <p class="note">Excel 内部の内容</p>
+    <img src="../images/xl_fmt_c_1.png" alt="フォーマットC 入力（内容）" />
+    <p class="note">エクスプローラー上の配置</p>
+    <img src="../images/xl_fmt_c_2.png" alt="フォーマットC 入力（配置）" />
+  </div>
+
+  <div class="section">
+    <h2>設定ファイル例</h2>
+    <h3>フォーマットA：設定CSVの中身</h3>
+    <img src="../images/setting_csv.png" alt="設定CSV（内容）" />
+    <h3>フォーマットB/C：設定CSVの配置例</h3>
+    <p class="note">B/C の中身は A と同じ形式です。配置はディレクトリ単位で管理します。</p>
+    <img src="../images/setting_csv_2.png" alt="設定CSV（配置）" />
+  </div>
+
+  <div class="section">
+    <h2>出力ファイル名</h2>
+    <ul>
+      <li><strong>フォーマットA</strong>: &lt;入力ファイル名&gt;.txt</li>
+      <li><strong>フォーマットB/C</strong>: &lt;入力ファイル名&gt;_&lt;シート名&gt;.txt</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>注意点</h2>
+    <ul>
+      <li>フォーマットB/Cは <strong>設定ディレクトリ内にシート名と同じCSV</strong> が必要です。</li>
+      <li>設定CSVが存在しないシートは <strong>警告のうえスキップ</strong> されます。</li>
+      <li>1行目未指定の場合は <strong>A=ファイル名 / B,C=シート名</strong> が自動で入ります。</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>トラブルシューティング</h2>
+    <ul>
+      <li><strong>「Excel が見つかりません」</strong>: パスを確認してください。</li>
+      <li><strong>「フォーマットを選択してください」</strong>: A/B/C のいずれかを選んでください。</li>
+      <li><strong>「設定CSV/設定ディレクトリが見つかりません」</strong>: 指定先の存在を確認してください。</li>
+    </ul>
+  </div>
+</body>
+</html>

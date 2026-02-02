@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>CSV -> CS TXT 変換 GUI ヘルプ</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; color: #222; }
+    h1, h2, h3 { margin: 18px 0 8px; }
+    p, li { line-height: 1.6; }
+    .note { color: #555; }
+    img { border: 1px solid #ddd; margin: 6px 0 16px; }
+    .section { margin-bottom: 22px; }
+  </style>
+</head>
+<body>
+  <h1>CSV -> CS TXT 変換 GUI ヘルプ</h1>
+  <p>このヘルプは <strong>CSV 入力</strong>を CS 用 TXT へ変換する GUI の使い方を説明します。</p>
+
+  <div class="section">
+    <h2>目的</h2>
+    <ul>
+      <li>従来CSV または WZYUO の CSV を読み込み、CS 入力用の TXT 形式に整形します。</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>画面構成</h2>
+    <ul>
+      <li><strong>フォーマット (auto/legacy/wzyuo)</strong>: 入力形式を選択します。</li>
+      <li><strong>CSVファイル (従来CSV)</strong>: 従来CSVのファイルを指定します。</li>
+      <li><strong>入力ディレクトリ (WZYUO)</strong>: WZYUO CSV の入ったディレクトリを指定します。</li>
+      <li><strong>設定CSV (従来CSV)</strong>: 従来CSV用の設定ファイルを指定します。</li>
+      <li><strong>設定Excel (WZYUO)</strong>: WZYUO用の設定Excelを指定します。</li>
+      <li><strong>出力ファイル</strong>: 出力 TXT のファイルパスを指定します。</li>
+      <li><strong>各ファイル1行目文字列</strong>: 出力TXTの1行目に書き込む文字列（未指定時は空行）。</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>使い方（手順）</h2>
+    <ol>
+      <li><strong>フォーマット</strong>を選択します。</li>
+      <li>形式に応じて <strong>CSVファイル or 入力ディレクトリ</strong> を指定します。</li>
+      <li><strong>設定CSV / 設定Excel</strong> を指定します。</li>
+      <li><strong>出力ファイル</strong> を指定します。</li>
+      <li>必要に応じて <strong>各ファイル1行目文字列</strong> を入力します。</li>
+      <li><strong>実行</strong> を押します。</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>入力ファイル例</h2>
+    <h3>WZYUO</h3>
+    <p class="note">CSV の中身（例）</p>
+    <img src="../images/wzyuo_csv_1.png" alt="WZYUO CSV（内容）" />
+    <p class="note">エクスプローラー上の配置</p>
+    <img src="../images/wzyud_csv_2.png" alt="WZYUO CSV（配置）" />
+  </div>
+
+  <div class="section">
+    <h2>設定ファイル例</h2>
+    <h3>従来CSV</h3>
+    <img src="../images/setting_csv.png" alt="設定CSV（内容）" />
+    <h3>WZYUO</h3>
+    <img src="../images/setting_xl.png" alt="設定Excel（内容）" />
+  </div>
+
+  <div class="section">
+    <h2>フォーマットの選び方</h2>
+    <ul>
+      <li><strong>legacy</strong>: 従来CSV（設定CSVが必要）</li>
+      <li><strong>wzyuo</strong>: WZYUO CSV（設定Excelが必要）</li>
+      <li><strong>auto</strong>: 入力から推定。判定できない場合は明示指定してください。</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>出力ファイル名</h2>
+    <p>出力ファイルで指定したパスに 1 ファイル出力します。</p>
+  </div>
+
+  <div class="section">
+    <h2>注意点</h2>
+    <ul>
+      <li><code>auto</code> は判定できない場合があるため、迷ったら明示指定を推奨します。</li>
+      <li>入力と設定の組み合わせが違うと変換できません。</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>トラブルシューティング</h2>
+    <ul>
+      <li><strong>「CSV形式を判定できませんでした」</strong>: <code>legacy</code> または <code>wzyuo</code> を指定してください。</li>
+      <li><strong>「設定CSV/設定Excel が見つかりません」</strong>: 指定先の存在を確認してください。</li>
+      <li><strong>「出力ファイルを指定してください」</strong>: 出力ファイルパスを指定してください。</li>
+    </ul>
+  </div>
+</body>
+</html>
