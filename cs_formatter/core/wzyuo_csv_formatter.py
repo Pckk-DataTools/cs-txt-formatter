@@ -7,6 +7,7 @@ from typing import Dict, List, Tuple
 import pandas as pd
 
 from .csv_formatter import fixed_parapara, write_txt
+from .setting_reader import read_setting_table
 
 logger = logging.getLogger(__name__)
 
@@ -34,33 +35,18 @@ def _list_wzyuo_csv_files(input_dir: Path) -> List[Path]:
 
 
 def _read_setting_excel(path: Path) -> Dict[float, float]:
-    df = pd.read_excel(path)
-    cols = [str(c).strip() for c in df.columns]
-    df.columns = cols
-
-    if "prof_label" in df.columns and "param2" in df.columns:
-        prof_col = "prof_label"
-        param2_col = "param2"
-    elif "距離標" in df.columns and "区間距離" in df.columns:
-        prof_col = "距離標"
-        param2_col = "区間距離"
-    else:
-        # 2列前提: 先頭2列を使用
-        if len(df.columns) < 2:
-            raise ValueError("設定Excelに2列以上ありません")
-        prof_col = df.columns[0]
-        param2_col = df.columns[1]
+    df = read_setting_table(path)
 
     settings: Dict[float, float] = {}
     seen_labels: set[float] = set()
     for _, row in df.iterrows():
-        if pd.isna(row[prof_col]) or pd.isna(row[param2_col]):
+        if pd.isna(row["prof_label"]) or pd.isna(row["param2"]):
             continue
-        label = float(str(row[prof_col]).strip())
+        label = float(str(row["prof_label"]).strip())
         if label in seen_labels:
             raise ValueError(f"設定Excelに重複した距離標があります: {label}")
         seen_labels.add(label)
-        param2 = float(row[param2_col])
+        param2 = float(row["param2"])
         settings[label] = param2
     return settings
 
@@ -107,7 +93,7 @@ def build_rows_from_wzyuo(input_dir: str, setting_excel: str) -> Tuple[List[List
         raise ValueError(f"入力ディレクトリが見つかりません: {input_dir}")
     setting_path = Path(setting_excel)
     if not setting_path.exists():
-        raise ValueError(f"設定Excelが見つかりません: {setting_excel}")
+        raise ValueError(f"設定ファイルが見つかりません: {setting_excel}")
 
     settings = _read_setting_excel(setting_path)
     rows: List[List[str]] = []

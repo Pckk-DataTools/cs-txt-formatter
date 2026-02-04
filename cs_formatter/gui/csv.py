@@ -66,8 +66,7 @@ def _get_entry_value(entry: tk.Entry) -> str:
 def _run_conversion(
     csv_entry: tk.Entry,
     input_dir_entry: tk.Entry,
-    setting_csv_entry: tk.Entry,
-    setting_excel_entry: tk.Entry,
+    setting_entry: tk.Entry,
     out_entry: tk.Entry,
     first_line_entry: tk.Entry,
     fmt_var: tk.StringVar,
@@ -123,16 +122,16 @@ def _run_conversion(
                 messagebox.showerror("エラー", "従来CSVは CSVファイルを指定してください。")
                 status_var.set("エラー")
                 return
-            setting_value = _get_entry_value(setting_csv_entry)
-            setting_csv = Path(setting_value)
-            if not setting_csv.exists():
-                messagebox.showerror("エラー", f"設定CSV が見つかりません: {setting_csv}")
+            setting_value = _get_entry_value(setting_entry)
+            setting_path = Path(setting_value)
+            if not setting_path.exists():
+                messagebox.showerror("エラー", f"設定ファイル が見つかりません: {setting_path}")
                 status_var.set("エラー")
                 return
             out = convert_csv_file_to_txt(
                 str(csv_path),
                 prefix,
-                str(setting_csv),
+                str(setting_path),
                 str(output_path.parent),
                 first_line=first_line,
                 output_path=str(output_path),
@@ -143,15 +142,15 @@ def _run_conversion(
                 messagebox.showerror("エラー", "WZYUO は入力ディレクトリを指定してください。")
                 status_var.set("エラー")
                 return
-            setting_excel_value = _get_entry_value(setting_excel_entry)
-            setting_excel = Path(setting_excel_value)
-            if not setting_excel.exists():
-                messagebox.showerror("エラー", f"設定Excel が見つかりません: {setting_excel}")
+            setting_value = _get_entry_value(setting_entry)
+            setting_path = Path(setting_value)
+            if not setting_path.exists():
+                messagebox.showerror("エラー", f"設定ファイル が見つかりません: {setting_path}")
                 status_var.set("エラー")
                 return
             out = convert_wzyuo_dir_to_txt(
                 str(input_dir),
-                str(setting_excel),
+                str(setting_path),
                 str(output_path.parent),
                 prefix,
                 first_line,
@@ -220,38 +219,35 @@ def main():
     btn_input_dir = ttk.Button(main_frame, text="参照", command=lambda: _select_dir(input_dir_entry))
     btn_input_dir.grid(row=3, column=2, pady=4)
 
-    ttk.Label(main_frame, text="設定CSV (従来CSV)").grid(row=4, column=0, sticky="w", pady=4)
-    setting_csv_entry = ttk.Entry(main_frame, width=58)
-    setting_csv_entry.grid(row=4, column=1, padx=(0, 6), pady=4, sticky="we")
-    btn_setting_csv = ttk.Button(
+    ttk.Label(main_frame, text="設定ファイル (CSV/Excel)").grid(row=4, column=0, sticky="w", pady=4)
+    setting_entry = ttk.Entry(main_frame, width=58)
+    setting_entry.grid(row=4, column=1, padx=(0, 6), pady=4, sticky="we")
+    btn_setting = ttk.Button(
         main_frame,
         text="参照",
-        command=lambda: _select_file(setting_csv_entry, [("CSV", "*.csv")]),
+        command=lambda: _select_file(
+            setting_entry,
+            [
+                ("CSV/Excel", "*.csv *.xlsx *.xls *.xlsm *.CSV *.XLSX *.XLS *.XLSM"),
+                ("CSV", "*.csv *.CSV"),
+                ("Excel", "*.xlsx *.xls *.xlsm *.XLSX *.XLS *.XLSM"),
+            ],
+        ),
     )
-    btn_setting_csv.grid(row=4, column=2, pady=4)
+    btn_setting.grid(row=4, column=2, pady=4)
 
-    ttk.Label(main_frame, text="設定Excel (WZYUO)").grid(row=5, column=0, sticky="w", pady=4)
-    setting_excel_entry = ttk.Entry(main_frame, width=58)
-    setting_excel_entry.grid(row=5, column=1, padx=(0, 6), pady=4, sticky="we")
-    btn_setting_excel = ttk.Button(
-        main_frame,
-        text="参照",
-        command=lambda: _select_file(setting_excel_entry, [("Excel", "*.xlsx *.xls *.xlsm *.XLSX *.XLS *.XLSM")]),
-    )
-    btn_setting_excel.grid(row=5, column=2, pady=4)
-
-    ttk.Label(main_frame, text="出力ファイル").grid(row=6, column=0, sticky="w", pady=4)
+    ttk.Label(main_frame, text="出力ファイル").grid(row=5, column=0, sticky="w", pady=4)
     out_entry = ttk.Entry(main_frame, width=58)
-    out_entry.grid(row=6, column=1, padx=(0, 6), pady=4, sticky="we")
+    out_entry.grid(row=5, column=1, padx=(0, 6), pady=4, sticky="we")
     ttk.Button(
         main_frame,
         text="保存先",
         command=lambda: _select_save_file(out_entry, [("TXT", "*.txt")]),
-    ).grid(row=6, column=2, pady=4)
+    ).grid(row=5, column=2, pady=4)
 
-    ttk.Label(main_frame, text="各ファイル1行目文字列").grid(row=7, column=0, sticky="w", pady=4)
+    ttk.Label(main_frame, text="各ファイル1行目文字列").grid(row=6, column=0, sticky="w", pady=4)
     first_line_entry = ttk.Entry(main_frame, width=58)
-    first_line_entry.grid(row=7, column=1, padx=(0, 6), pady=4, sticky="we")
+    first_line_entry.grid(row=6, column=1, padx=(0, 6), pady=4, sticky="we")
 
     status_var = tk.StringVar(value="待機中")
 
@@ -261,48 +257,39 @@ def main():
             csv_entry.configure(state="normal")
             btn_csv.state(["!disabled"])
             _clear_placeholder(csv_entry)
-            setting_csv_entry.configure(state="normal")
-            btn_setting_csv.state(["!disabled"])
-            _clear_placeholder(setting_csv_entry)
+            setting_entry.configure(state="normal")
+            btn_setting.state(["!disabled"])
+            _clear_placeholder(setting_entry)
 
             _set_placeholder(input_dir_entry, "WZYUO を選択した場合に使用します")
             btn_input_dir.state(["disabled"])
-            _set_placeholder(setting_excel_entry, "WZYUO を選択した場合に使用します")
-            btn_setting_excel.state(["disabled"])
         elif fmt == "wzyuo":
             input_dir_entry.configure(state="normal")
             btn_input_dir.state(["!disabled"])
             _clear_placeholder(input_dir_entry)
-            setting_excel_entry.configure(state="normal")
-            btn_setting_excel.state(["!disabled"])
-            _clear_placeholder(setting_excel_entry)
+            setting_entry.configure(state="normal")
+            btn_setting.state(["!disabled"])
+            _clear_placeholder(setting_entry)
 
             _set_placeholder(csv_entry, "従来CSVを選択した場合に使用します")
             btn_csv.state(["disabled"])
-            _set_placeholder(setting_csv_entry, "従来CSVを選択した場合に使用します")
-            btn_setting_csv.state(["disabled"])
         elif fmt == "auto":
             csv_entry.configure(state="normal")
             input_dir_entry.configure(state="normal")
-            setting_csv_entry.configure(state="normal")
-            setting_excel_entry.configure(state="normal")
+            setting_entry.configure(state="normal")
             btn_csv.state(["!disabled"])
             btn_input_dir.state(["!disabled"])
-            btn_setting_csv.state(["!disabled"])
-            btn_setting_excel.state(["!disabled"])
+            btn_setting.state(["!disabled"])
             _clear_placeholder(csv_entry)
             _clear_placeholder(input_dir_entry)
-            _clear_placeholder(setting_csv_entry)
-            _clear_placeholder(setting_excel_entry)
+            _clear_placeholder(setting_entry)
         else:
             _set_placeholder(csv_entry, "フォーマットを選択してください")
             _set_placeholder(input_dir_entry, "フォーマットを選択してください")
-            _set_placeholder(setting_csv_entry, "フォーマットを選択してください")
-            _set_placeholder(setting_excel_entry, "フォーマットを選択してください")
+            _set_placeholder(setting_entry, "フォーマットを選択してください")
             btn_csv.state(["disabled"])
             btn_input_dir.state(["disabled"])
-            btn_setting_csv.state(["disabled"])
-            btn_setting_excel.state(["disabled"])
+            btn_setting.state(["disabled"])
 
     fmt_var.trace_add("write", _toggle_fields)
     _toggle_fields()
@@ -313,8 +300,7 @@ def main():
         command=lambda: _run_conversion(
             csv_entry,
             input_dir_entry,
-            setting_csv_entry,
-            setting_excel_entry,
+            setting_entry,
             out_entry,
             first_line_entry,
             fmt_var,
@@ -322,20 +308,20 @@ def main():
             run_btn,  # type: ignore[name-defined]
         ),
     )
-    run_btn.grid(row=8, column=1, pady=(10, 0), sticky="e")
+    run_btn.grid(row=7, column=1, pady=(10, 0), sticky="e")
 
     ttk.Label(main_frame, textvariable=status_var, foreground="#0066cc").grid(
-        row=8, column=0, sticky="w", pady=(10, 0)
+        row=7, column=0, sticky="w", pady=(10, 0)
     )
 
     ttk.Label(
         main_frame,
         text=(
             "* auto は入力内容から形式を推定します。判定できない場合はフォーマットを指定してください。\n"
-            "* 従来CSVは設定CSV、WZYUO は設定Excelが必須です。"
+            "* 従来CSV/WZYUO は設定ファイル（CSV/Excel）が必須です。"
         ),
         foreground="#555",
-    ).grid(row=9, column=0, columnspan=3, sticky="w", pady=(8, 0))
+    ).grid(row=8, column=0, columnspan=3, sticky="w", pady=(8, 0))
 
     root.mainloop()
 

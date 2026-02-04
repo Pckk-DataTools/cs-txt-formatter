@@ -29,8 +29,7 @@
       <li><strong>フォーマット (auto/legacy/wzyuo)</strong>: 入力形式を選択します。</li>
       <li><strong>CSVファイル (従来CSV)</strong>: 従来CSVのファイルを指定します。</li>
       <li><strong>入力ディレクトリ (WZYUO)</strong>: WZYUO CSV の入ったディレクトリを指定します。</li>
-      <li><strong>設定CSV (従来CSV)</strong>: 従来CSV用の設定ファイルを指定します。</li>
-      <li><strong>設定Excel (WZYUO)</strong>: WZYUO用の設定Excelを指定します。</li>
+      <li><strong>設定ファイル (CSV/Excel)</strong>: 従来CSV / WZYUO 共通の設定ファイルを指定します。</li>
       <li><strong>出力ファイル</strong>: 出力 TXT のファイルパスを指定します。</li>
       <li><strong>各ファイル1行目文字列</strong>: 出力TXTの1行目に書き込む文字列（未指定時は空行）。</li>
     </ul>
@@ -41,7 +40,7 @@
     <ol>
       <li><strong>フォーマット</strong>を選択します。</li>
       <li>形式に応じて <strong>CSVファイル or 入力ディレクトリ</strong> を指定します。</li>
-      <li><strong>設定CSV / 設定Excel</strong> を指定します。</li>
+      <li><strong>設定ファイル (CSV/Excel)</strong> を指定します。</li>
       <li><strong>出力ファイル</strong> を指定します。</li>
       <li>必要に応じて <strong>各ファイル1行目文字列</strong> を入力します。</li>
       <li><strong>実行</strong> を押します。</li>
@@ -50,6 +49,9 @@
 
   <div class="section">
     <h2>入力ファイル例</h2>
+    <h3>従来CSV</h3>
+    <p class="note">CSV の中身（例）</p>
+    <img src="../images/legacy_csv.png" alt="従来CSV（内容）" />
     <h3>WZYUO</h3>
     <p class="note">CSV の中身（例）</p>
     <img src="../images/wzyuo_csv_1.png" alt="WZYUO CSV（内容）" />
@@ -63,13 +65,25 @@
     <img src="../images/setting_csv.png" alt="設定CSV（内容）" />
     <h3>WZYUO</h3>
     <img src="../images/setting_xl.png" alt="設定Excel（内容）" />
+    <h3>共通設定（2列CSV）</h3>
+    <img src="../images/setting_common.png" alt="共通設定CSV（内容）" />
+  </div>
+
+  <div class="section">
+    <h2>設定ファイル形式</h2>
+    <ul>
+      <li>3列: <code>prof_label,param1,param2</code></li>
+      <li>2列（英語）: <code>prof_label,param2</code></li>
+      <li>2列（日本語）: <code>距離標,区間距離</code></li>
+    </ul>
+    <p class="note">2列の場合は param1 を距離標と同一として補完します。</p>
   </div>
 
   <div class="section">
     <h2>フォーマットの選び方</h2>
     <ul>
-      <li><strong>legacy</strong>: 従来CSV（設定CSVが必要）</li>
-      <li><strong>wzyuo</strong>: WZYUO CSV（設定Excelが必要）</li>
+      <li><strong>legacy</strong>: 従来CSV（設定ファイルが必要）</li>
+      <li><strong>wzyuo</strong>: WZYUO CSV（設定ファイルが必要）</li>
       <li><strong>auto</strong>: 入力から推定。判定できない場合は明示指定してください。</li>
     </ul>
   </div>
@@ -91,7 +105,7 @@
     <h2>トラブルシューティング</h2>
     <ul>
       <li><strong>「CSV形式を判定できませんでした」</strong>: <code>legacy</code> または <code>wzyuo</code> を指定してください。</li>
-      <li><strong>「設定CSV/設定Excel が見つかりません」</strong>: 指定先の存在を確認してください。</li>
+      <li><strong>「設定ファイル が見つかりません」</strong>: 設定ファイル（Excel/CSV）の指定先を確認してください。</li>
       <li><strong>「出力ファイルを指定してください」</strong>: 出力ファイルパスを指定してください。</li>
     </ul>
   </div>

@@ -3,6 +3,8 @@ import os
 from pathlib import Path
 import pandas as pd
 
+from .setting_reader import read_setting_table
+
 logger = logging.getLogger(__name__)
 
 # 固定補助行（TXT出力時の2行目に挿入する値）
@@ -94,13 +96,11 @@ def _select_value_column(df: pd.DataFrame) -> pd.DataFrame:
 
 def _read_setting_csv(tage_file: str) -> pd.DataFrame:
     """
-    設定CSV（prof_label,param1,param2）を読み込み、prof_label を str 化して返す。
-    UTF-8 で失敗した場合は cp932 を試す。
+    設定CSV/Excel を読み込み、prof_label を str 化して返す。
+    - 3列: prof_label,param1,param2
+    - 2列: prof_label,param2 または 距離標,区間距離
     """
-    try:
-        dftage = pd.read_csv(tage_file, encoding="utf-8")
-    except UnicodeDecodeError:
-        dftage = pd.read_csv(tage_file, encoding="cp932")
+    dftage = read_setting_table(tage_file)
     dftage["prof_label"] = dftage["prof_label"].astype(str)
     return dftage
 
