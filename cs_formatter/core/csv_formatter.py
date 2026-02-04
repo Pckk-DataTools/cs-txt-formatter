@@ -22,7 +22,7 @@ def write_txt(rows, output_path, name=None):
     2. rows の各要素の長さで出力フォーマットを切り替え、固定桁で書き込む。
     """
     logger.info(f"write_txt に渡された1行目: {name!r}, 出力先: {output_path}")
-    with open(output_path, "w", encoding="utf-8") as f:
+    with open(output_path, "w", encoding="cp932") as f:
         # 名前が空でも1行目として必ず改行を書き込み、ヘッダー行が1行目に出ないようにする
         f.write((name or "") + "\n")
         for row in rows:
